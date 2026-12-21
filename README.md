@@ -37,12 +37,12 @@ flowchart TD
 I provisioned 100 employee identities, departmental OUs, 28 initial security groups and nine SMB shares.
 **AGDLP** keeps departmental membership separate from resource permissions.
 
-![Provisioning summary: 100 users, 28 security groups, 10 empty groups, 15 non-expiring passwords](screenshots/02-ad-provisioning.png)
+![Provisioning summary: 100 users, 28 security groups, 10 empty groups, 15 non-expiring passwords](02-ad-provisioning.png)
 
 Three PowerShell-generated reports then looked for empty groups, enabled users with non-expiring passwords and
 folders with broad access. The baseline audit returned **30 findings**.
 
-![Baseline audit: 10 empty groups, 15 non-expiring passwords, 5 open-access folders](screenshots/04-initial-audit.png)
+![Baseline audit: 10 empty groups, 15 non-expiring passwords, 5 open-access folders](04-initial-audit.png)
 
 ## Lab 1: Open-access folder remediation
 
@@ -51,7 +51,7 @@ folders with broad access. The baseline audit returned **30 findings**.
 **What I did:** after simulated owner approval, I removed `Everyone` from **both** NTFS and SMB permissions on the
 Doctors folder, kept Modify access for Doctors, and gave Nursing read-only access through a domain local group.
 
-![Doctors folder NTFS permissions after remediation](screenshots/10-ntfs-validation.png)
+![Doctors folder NTFS permissions after remediation](10-ntfs-validation.png)
 
 ## Lab 2: Empty security group cleanup
 
@@ -61,7 +61,7 @@ Doctors folder, kept Modify access for Doctors, and gave Nursing read-only acces
 attributes as audit evidence and previewed deletions with `-WhatIf`. I deleted eight groups and retained two for
 future business needs.
 
-![Only the two retained groups remain empty](screenshots/20-retained-groups.png)
+![Only the two retained groups remain empty](20-retained-groups.png)
 
 ## Lab 3: Password expiration investigation
 
@@ -70,7 +70,7 @@ future business needs.
 **What I did:** reviewed the 42-day domain password policy, projected each expiration date and screened account
 attributes before drafting stakeholder outreach. **No password settings were changed.**
 
-![Projected expiration dates for the affected accounts](screenshots/23-password-impact.png)
+![Projected expiration dates for the affected accounts](23-password-impact.png)
 
 ## Results and current status
 
@@ -84,22 +84,15 @@ Cloud synchronization was attempted but not completed. No hybrid authentication 
 
 ## Full evidence
 
-All 25 screenshots are in [`screenshots/`](screenshots), walked through in these two documents:
+All 25 screenshots are walked through in these two documents:
 
-- [Implementation notes](docs/implementation.md): directory design, file shares, audit scope and password policy.
-- [Remediation register](docs/remediation-register.md): stakeholder outreach, permission changes, deletion evidence
+- [Implementation notes](implementation.md): directory design, file shares, audit scope and password policy.
+- [Remediation register](remediation-register.md): stakeholder outreach, permission changes, deletion evidence
   and the password investigation.
 
-## Repo layout
+## Scripts
 
-```
-README.md
-docs/          implementation notes and remediation register
-scripts/       Invoke-IAMAudit.ps1, Get-PasswordImpact.ps1
-screenshots/   25 numbered evidence screenshots
-```
-
-The [audit script](scripts/Invoke-IAMAudit.ps1) and [password impact script](scripts/Get-PasswordImpact.ps1) are
+The [audit script](Invoke-IAMAudit.ps1) and [password impact script](Get-PasswordImpact.ps1) are
 reconstructed read-only examples and have not been execution-tested.
 
 ## Known limitations
